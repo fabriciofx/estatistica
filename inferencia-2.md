@@ -82,8 +82,8 @@ verdadeira)$
 
 **Exemplo 1:**
 
-Verificar se uma determinada é justa. Se uma moeda é justa, a probabilidade $p$
-de sair cara é $0,5$.
+Verificar se uma determinada moeda é justa. Se uma moeda é justa, a
+probabilidade $p$ de sair cara é $0,5$.
 
 1. Definir as hipóteses
    - $H_0$: $p = 0,5$ (moeda justa)
@@ -127,7 +127,7 @@ horas. Queremos verificar se na prática as baterias duram menos que isso.
 4. Calcular a estatística do teste
    - Como o desvio populacional é desconhecido, usamos o **teste t de
      Student**:<br>
-    $T = \displaystyle\frac{\hat{x} - \mu_0}{s / \sqrt{n}} =
+    $T = \displaystyle\frac{\bar{x} - \mu_0}{s / \sqrt{n}} =
     \displaystyle\frac{9,2 - 10}{2 / \sqrt{25}} = -2$
    - Graus de liberdade:<br>
     $gl = n - 1 = 25 - 1 = 24$
@@ -403,9 +403,9 @@ $C_c = \displaystyle\sum_{i=1}^{n}\frac{(x_i - \mu)^2}{\sigma_0^2}$
 **Exemplo 7:**
 
 Sabe-se que o tempo de vida de certa lâmpada tem distribuição aproximadamente
-normal, com média de 300 horas e variância 26 conhecida. Uma amostra de 26
-lâmpadas forneceu $\displaystyle\sum_{i=1}^{26}(x_i - \mu)^2 = 129.000$. Testar
-ao nível de 5% se a variância é menor que 3.600.
+normal, com média conhecida de 300 horas. Uma amostra de 26 lâmpadas forneceu
+$\displaystyle\sum_{i=1}^{26}(x_i - \mu)^2 = 129.000$. Testar ao nível de 5% se
+a variância é menor que $3.600\ h^2$.
 
 1. Definir as hipóteses nula ($H_0$) e alternativa ($H_1$)
    - $H_0$: $\sigma^2 \ge 3.600$
@@ -418,19 +418,18 @@ ao nível de 5% se a variância é menor que 3.600.
 4. Calcular a estatística do teste
    - $C_c = \displaystyle\sum_{i=1}^{n}\frac{(x_i - \mu)^2}{\sigma_0^2} =
      \frac{129.000}{3.600} = 35,833$
-   - Como $\alpha = 5\%$, o limite da RC é $\chi^2_{(n=26;1-\alpha=0,05)} =
-   - \chi^2_{(26;0,05)} = 15,379
-$. Comparando com a estatística do teste, temos: $35,833 \gt 15,379$,
-     então, não rejeitamos $H_0$, ou seja, não temos evidências suficientes para
-     rejeitar $H_0$.
+   - Como $\alpha = 5\%$, o limite da RC é $\chi^2_{(n=26;\alpha=0,05)} =
+     \chi^2_{(26;0,05)} = 15,379$. Comparando com a estatística do teste,
+     temos: $35,833 \gt 15,379$, então, não rejeitamos $H_0$, ou seja,
+     não temos evidências suficientes para rejeitar $H_0$.
 5. Calcular o $p\text{-}valor$
    - $P(C \le C_c) = P(C \le 35,833) = 0,9052165$
 6. Comparar o $p\text{-}valor$ com o $\alpha$
    - Como $0,9052165 \gt 0,05$, então, não rejeitamos $H_0$, ou seja, não temos
      evidências suficientes para rejeitar $H_0$.
 7. Interpretar o resultado
-   - Como não rejeitamos $H_0$, podemos concluir que a variância das lâmpadas é
-     maior ou igual a 3.600 horas.
+   - Como não rejeitamos $H_0$, não há evidências suficientes de que a
+     variância do tempo de vida das lâmpadas seja menor que $3.600\ h^2$.
 
 **Exemplo 8:**
 
@@ -439,7 +438,7 @@ Uma indústria fabrica peças cujo diâmetro tem distribuição normal com médi
 qualidade deseja verificar se a variância atual é diferente de $4\ mm^2$. Para
 isso, coletou-se uma amostra de $n = 20$ peças e obtém
 $\displaystyle\sum_{i=1}^{20}(x_i - \mu)^2 = 95,6$. Teste ao nível de $\alpha =
-5$ se a variância populacional é diferente de 4.
+5\%$ se a variância populacional é diferente de 4.
 
 1. Definir as hipóteses nula ($H_0$) e alternativa ($H_1$)
    - $H_0$: $\sigma^2 = 4$
@@ -459,31 +458,34 @@ $\displaystyle\sum_{i=1}^{20}(x_i - \mu)^2 = 95,6$. Teste ao nível de $\alpha =
      evidências suficientes para rejeitar $H_0$.
 5. Calcular o $p\text{-}valor$
    - $P(C \le C_c) = P(C \le 23,9) = 0,7532123$
-   - $P(C \le C_c) = P(C \ge 23,9) = 0,2467877$
+   - $P(C \ge C_c) = P(C \ge 23,9) = 0,2467877$
    - $p\text{-}valor = 2 \cdot min\{0,7532123, 0,2467877\} = 2 \cdot 0,2467877 =
      0,4935$
 6. Comparar o $p\text{-}valor$ com o $\alpha$
    - Como $0,4935 \gt 0,05$, então, não rejeitamos $H_0$, ou seja, não temos
      evidências suficientes para rejeitar $H_0$.
 7. Interpretar o resultado
-   - Como não rejeitamos $H_0$, podemos concluir que a variância do diâmetro das
-     peças é igual a $4\ mm^2$.
+   - Como não rejeitamos $H_0$, não há evidências suficientes de que a
+     variância do diâmetro das peças seja diferente de $4\ mm^2$.
 
 ## Teste sobre a variância de uma população com média desconhecida
 
 Sejam $X_1,...,X_n$ uma amostra aleatória de tamanho $n$ de distribuição $X
-\sim \mathcal{N}(\mu, \sigma^2)$ com $\mu$ desconhecida.
+\sim \mathcal{N}(\mu, \sigma^2)$ com $\mu$ desconhecida, estimada por
+$\bar{x}$.
 
 **Teste:**
 
-$C_c = \displaystyle\sum_{i=1}^{n}\frac{(x_i - \mu)^2}{\sigma_0^2}$
+$C_c = \displaystyle\sum_{i=1}^{n}\frac{(x_i - \bar{x})^2}{\sigma_0^2} =
+\frac{(n - 1) s^2}{\sigma_0^2} \sim \chi^2_{n - 1}$
 
 **Exemplo 9:**
 
 Uma máquina deve produzir peças com diâmetro seguindo uma distribuição normal
 com variância $\sigma^2 = 4\ mm^2$. O controle de qualidade suspeita que a
 variância mudou. Para verificar essa suspeita, uma amostra aleatória de $n = 15$
-peças foi coletada, e $\displaystyle\sum_{i=1}^{15}(x_i - \mu)^2 = 4,05077$.
+peças foi coletada, e
+$\displaystyle\sum_{i=1}^{15}(x_i - \bar{x})^2 = 4,05077$.
 Teste, ao nível de $\alpha = 5\%$, se a variância populacional é diferente de
 $4\ mm^2$.
 
@@ -492,24 +494,25 @@ $4\ mm^2$.
    - $H_1$: $\sigma^2 \neq 4$
    - Observe que o teste será bilateral
 2. Coletar dados
-   - $\displaystyle\sum_{i=1}^{15}(x_i - \mu)^2 = 4,05077$ e  $\sigma_0^2 = 4$
+   - $\displaystyle\sum_{i=1}^{15}(x_i - \bar{x})^2 = 4,05077$ e
+     $\sigma_0^2 = 4$
 3. Escolher o nível de significância
    - $\alpha = 5\% (0,05)$
 4. Calcular a estatística do teste
-   - $C_c = \displaystyle\sum_{i=1}^{15}\frac{(x_i - \mu)^2}{\sigma_0^2} =
+   - $C_c = \displaystyle\sum_{i=1}^{15}\frac{(x_i - \bar{x})^2}{\sigma_0^2} =
      \frac{4,05077}{4} = 1,01269$
    - Como $\alpha = 5\%$, os limites da RC são $\chi^2_{(n-1=14;\alpha/2=0,025)} =
      \chi^2_{(14;0,025)} = 5,629$ e $\chi^2_{(n-1=14;\alpha/2=0,975)} =
-     \chi^2_{(20;0,975)} = 26,119$. Comparando com a estatística do teste, temos:
-     $1,01269 \lt 5,629 então, rejeitamos $H_0$, ou seja, temos
+     \chi^2_{(14;0,975)} = 26,119$. Comparando com a estatística do teste, temos:
+     $1,01269 \lt 5,629$ então, rejeitamos $H_0$, ou seja, temos
      evidências suficientes para rejeitar $H_0$.
 5. Calcular o $p\text{-}valor$
    - $P(C \le C_c) = P(C \le 1,01269) = 0,00000108$
-   - $P(C \le C_c) = P(C \ge 1,01269) = 0,9999$
+   - $P(C \ge C_c) = P(C \ge 1,01269) = 0,9999$
    - $p\text{-}valor = 2 \cdot min\{0,00000108, 0,9999\} = 2 \cdot 0,00000108 =
      0,00000216$
 6. Comparar o $p\text{-}valor$ com o $\alpha$
-   - Como $0,00000216 \gt 0,05$, então, rejeitamos $H_0$, ou seja, temos
+   - Como $0,00000216 \le 0,05$, então, rejeitamos $H_0$, ou seja, temos
      evidências suficientes para rejeitar $H_0$.
 7. Interpretar o resultado
    - Como rejeitamos $H_0$, podemos concluir que a variância do diâmetro das
