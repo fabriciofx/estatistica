@@ -1,9 +1,9 @@
 # Estatística
 
-## Teste
+## Conteúdo
 
-A variância é $\sigma^2 = E[(X - \mu)^2]$
-
-$$
-\Lambda = \frac{L(\theta_0)}{L(\hat{\theta})}
-$$
+- [Análise Combinatória](combinatoria.md)
+- [Séries](series.md)
+- [Inferência Estatística I](inferencia-1.md)
+- [Inferência Estatística II](inferencia-2.md)
+- [p-valor](p-valor.md)
